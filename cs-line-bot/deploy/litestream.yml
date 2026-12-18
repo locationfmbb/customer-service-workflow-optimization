@@ -1,0 +1,6 @@
+# Litestream: สำรองฐานข้อมูล SQLite ขึ้น Cloud Storage แบบต่อเนื่อง (ทุก ~1 วินาที)
+# เมื่อ Cloud Run เริ่มเครื่องใหม่ จะดึงฐานข้อมูลล่าสุดกลับมาก่อนเปิดบอท
+dbs:
+  - path: ${DB_PATH}
+    replicas:
+      - url: ${LITESTREAM_REPLICA_URL}

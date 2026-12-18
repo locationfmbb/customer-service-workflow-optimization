@@ -1,0 +1,21 @@
+{
+  "name": "cs-line-bot",
+  "version": "0.1.0",
+  "description": "บอท LINE สำหรับทีม Customer Service แฟรนไชส์: บันทึกตั๋ว จับเวลาตอบ แจ้งเตือน SLA และสรุปประจำวัน",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --no-warnings src/index.js",
+    "test": "node --no-warnings --test test/*.test.js",
+    "demo": "node --no-warnings scripts/demo.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "express": "^5.3.0"
+  }
+}

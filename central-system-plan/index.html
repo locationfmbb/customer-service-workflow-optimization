@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แผนวางระบบกลางบริษัท</title>
+<meta name="claude:search" content="แผนวางระบบกลางให้ผู้บริหารเห็นงานทุกแผนกและพนักงานรายคน โดยไม่มีค่าใช้จ่ายเพิ่ม มีผังเวิร์กโฟลว์ 3 แบบ เปรียบเทียบแนวทางเริ่มจาก ERP หรือเริ่มทีละแผนก วิธีให้พนักงานบันทึกงานง่ายที่สุด โครงสร้าง Google Sheet กลาง และแผนงาน 6 เดือน คล้ายเอกสารแผนงานหรือ roadmap ระบบ ERP แบบค่อยเป็นค่อยไป">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5b6170,#9aa1b0);--line:light-dark(#d9dce3,#2a303b);--soft:light-dark(#f3f5f9,#161b23);--red:light-dark(#c1121f,#ff5a66);--blue:light-dark(#0b4f8a,#6fb0f0);--blueSoft:light-dark(#e7f0f8,#14263a);--redSoft:light-dark(#fbe9ea,#3a1a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,"Noto Serif Thai",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.12;margin:0 0 16px;font-weight:600}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0 0 14px;font-weight:600}
+h3{font-size:19px;margin:22px 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:19px;color:var(--ink)}
+.mute{color:var(--mute);font-size:15px}
+.nav{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;overflow-x:auto;white-space:nowrap}
+.nav a{color:var(--blue);text-decoration:none;flex:none}
+.nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.verdict{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:18px 0}
+.verdict b{color:var(--red)}
+ol.do{margin:0;padding-left:1.3em}
+ol.do li{margin-bottom:8px}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:15px;color:var(--mute);margin-top:10px;max-width:80ch}
+.scroll{overflow-x:auto}
+.fig{min-width:760px}
+.side{background:var(--soft);padding:20px;border-radius:6px}
+.side h3{margin-top:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.opt{border-top:3px solid var(--line);padding-top:12px}
+.opt.win{border-top-color:var(--red)}
+.opt h3{margin-top:0}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:99px;background:var(--soft);color:var(--mute);margin-bottom:6px}
+.win .tag{background:var(--redSoft);color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--soft)}
+td.y{color:var(--blue);font-weight:600}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--soft);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.way{background:var(--soft);padding:18px;border-radius:6px}
+.way .t{font-size:28px;font-weight:600;color:var(--blue);line-height:1.1}
+.way.best .t{color:var(--red)}
+.chat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:10px}
+.msg{background:var(--blueSoft);border-radius:12px;padding:6px 10px;margin:4px 0 4px auto;width:fit-content;max-width:95%}
+.bot{background:var(--soft);margin:4px auto 4px 0}
+.road{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:12px;align-items:center}
+.track{position:relative;height:34px;background:var(--soft);border-radius:4px}
+.bar{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--blue);color:#fff;font-size:13px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.bar.r{background:var(--red)}
+.months{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:12px;font-size:13px;color:var(--mute)}
+.months div:last-child{display:grid;grid-template-columns:repeat(6,1fr)}
+@media(max-width:600px){.row,.months{grid-template-columns:minmax(0,1fr)}.months div:first-child{display:none}}
+.check li{margin-bottom:10px}
+.who{display:inline-block;font-size:13px;color:var(--blue);border:1px solid var(--blue);border-radius:99px;padding:0 8px;margin-right:6px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+.dark{background:var(--blue);color:#fff}
+.dark h2,.dark p{color:#fff}
+.dark .mute{color:#d6e4f2}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="หัวข้อ">
+<a href="#answer">คำตอบ</a><a href="#compare">ควรเริ่มแบบไหน</a><a href="#tools">เครื่องมือฟรี</a><a href="#record">พนักงานบันทึกงาน</a><a href="#hub">ฐานข้อมูลกลาง</a><a href="#daily">ผังงานรายวัน</a><a href="#roadmap">แผน 6 เดือน</a><a href="#week">สัปดาห์นี้ทำอะไร</a><a href="#erp">เมื่อไรควรใช้ ERP</a>
+</nav>
+
+<section class="band" id="answer">
+<div class="wrap hero">
+<div>
+<h1>วางโครงกลางบางๆ ก่อน แล้วเติมทีละแผนก ยังไม่ต้องซื้อ ERP</h1>
+<p class="lead">ผู้บริหารจะเห็นงานทุกแผนกและพนักงานรายคนได้จากที่เดียว ด้วยเครื่องมือที่บริษัทมีอยู่แล้ว ได้แก่ Google Sheet, Google Form, Looker Studio และบอท LINE ที่ทำไว้แล้ว <b>ไม่มีค่าใช้จ่ายเพิ่ม</b></p>
+<div class="verdict">
+<p><b>คำตอบ:</b> อย่าเริ่มจาก ERP ทั้งระบบ และอย่าให้แต่ละแผนกทำไฟล์ของตัวเองแยกกัน ให้ตกลง <b>"มาตรฐานกลาง"</b> ร่วมกันก่อน (ใช้เวลา 2 สัปดาห์) จากนั้นนำแผนกเข้าระบบ <b>ทีละแผนก เดือนละ 1 แผนก</b> เริ่มจากแผนก CS ที่มีบอทเก็บข้อมูลอยู่แล้ว</p>
+</div>
+</div>
+<aside class="side">
+<h3>สิ่งที่ต้องทำก่อน 3 อย่าง</h3>
+<ol class="do">
+<li>ให้แต่ละแผนกเขียน <b>รายการงานประจำ</b> ของตัวเอง แบบที่แผนก CS เขียนมา</li>
+<li>สร้าง <b>Google Sheet กลาง</b> 1 ไฟล์ ที่ทุกแผนกบันทึกงานด้วยรูปแบบเดียวกัน</li>
+<li>ให้พนักงานบันทึกงานแบบ <b>"เสร็จปุ๊บ บันทึกปั๊บ"</b> ใช้เวลาไม่เกิน 30 วินาที แทนการเขียนรายงานตอนเย็น</li>
+</ol>
+</aside>
+</div>
+
+<div class="wrap" style="margin-top:28px">
+<div class="scroll">
+<figure class="fig">
+<svg viewBox="0 0 1180 560" role="img" aria-label="ผังภาพรวม: งานเกิดขึ้นในหลายช่องทาง ถูกเก็บข้อมูลอัตโนมัติหรือด้วยการบันทึกสั้นๆ เข้าไปที่ Google Sheet กลาง แล้วระบบอัตโนมัติเตือนและสรุป ผู้บริหารเห็นผ่าน Dashboard และสั่งงานกลับไป">
+<defs>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="a1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker>
+</defs>
+<g font-size="15" fill="currentColor" text-anchor="middle">
+<text x="105" y="26" font-weight="600">1. งานเกิดที่ไหน</text>
+<text x="345" y="26" font-weight="600">2. เก็บข้อมูล</text>
+<text x="590" y="26" font-weight="600">3. ฐานข้อมูลกลาง</text>
+<text x="840" y="26" font-weight="600">4. อัตโนมัติ</text>
+<text x="1075" y="26" font-weight="600">5. ผู้บริหารเห็น</text>
+</g>
+<g font-size="13" fill="currentColor">
+<!-- sources -->
+<g stroke="var(--line)" fill="var(--soft)">
+<rect x="20" y="50" width="170" height="54" rx="6"/><rect x="20" y="116" width="170" height="54" rx="6"/><rect x="20" y="182" width="170" height="54" rx="6"/><rect x="20" y="248" width="170" height="54" rx="6"/><rect x="20" y="314" width="170" height="54" rx="6"/><rect x="20" y="380" width="170" height="54" rx="6"/>
+</g>
+<g text-anchor="middle">
+<text x="105" y="74">ไลน์กลุ่มสาขา</text><text x="105" y="92" fill="var(--mute)">ปัญหา/คำขอ</text>
+<text x="105" y="140">FB · IG · TikTok</text><text x="105" y="158" fill="var(--mute)">ลีดผู้สนใจ</text>
+<text x="105" y="206">POS Foodstory</text><text x="105" y="224" fill="var(--mute)">ยอดขายสาขา</text>
+<text x="105" y="272">แอป Delivery</text><text x="105" y="290" fill="var(--mute)">ออเดอร์/โปร</text>
+<text x="105" y="338">งานในแผนก</text><text x="105" y="356" fill="var(--mute)">เอกสาร ไฟล์ Drive</text>
+<text x="105" y="404">งานที่หัวหน้าสั่ง</text><text x="105" y="422" fill="var(--mute)">มอบหมาย/โปรเจกต์</text>
+</g>
+<!-- capture -->
+<rect x="255" y="60" width="180" height="100" rx="6" fill="var(--redSoft)" stroke="var(--red)"/>
+<text x="345" y="88" text-anchor="middle" font-weight="600" fill="var(--red)">บอท LINE (มีแล้ว)</text>
+<text x="345" y="108" text-anchor="middle">จับอัตโนมัติ 0 วินาที</text>
+<text x="345" y="126" text-anchor="middle">+ คำสั่ง #งาน 10 วินาที</text>
+<text x="345" y="144" text-anchor="middle" fill="var(--mute)">ตั๋ว CS · ลีด · งานทั่วไป</text>
+<rect x="255" y="190" width="180" height="84" rx="6" fill="var(--blueSoft)" stroke="var(--blue)"/>
+<text x="345" y="218" text-anchor="middle" font-weight="600" fill="var(--blue)">ดึงจากไฟล์ export</text>
+<text x="345" y="238" text-anchor="middle">Apps Script ดึงทุกคืน</text>
+<text x="345" y="256" text-anchor="middle" fill="var(--mute)">POS · Delivery</text>
+<rect x="255" y="304" width="180" height="84" rx="6" fill="var(--blueSoft)" stroke="var(--blue)"/>
+<text x="345" y="332" text-anchor="middle" font-weight="600" fill="var(--blue)">Google Form</text>
+<text x="345" y="352" text-anchor="middle">กดเลือก 30 วินาที</text>
+<text x="345" y="370" text-anchor="middle" fill="var(--mute)">งานที่ไม่ได้ทำในไลน์</text>
+<!-- arrows sources->capture -->
+<g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a1)" opacity=".75">
+<path d="M190 77 C220 77 225 100 253 100"/>
+<path d="M190 143 C220 143 225 120 253 120"/>
+<path d="M190 209 C220 209 225 225 253 225"/>
+<path d="M190 275 C220 275 225 245 253 245"/>
+<path d="M190 341 C220 341 225 340 253 340"/>
+<path d="M190 407 C220 407 225 360 253 360"/>
+</g>
+<!-- hub -->
+<rect x="490" y="50" width="200" height="384" rx="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="2"/>
+<rect x="490" y="50" width="200" height="40" rx="8" fill="var(--blue)"/>
+<text x="590" y="76" text-anchor="middle" fill="#fff" font-weight="600">Google Sheet กลาง</text>
+<g text-anchor="start">
+<text x="508" y="118">แท็บ พนักงาน</text>
+<text x="508" y="150">แท็บ แผนก/สาขา</text>
+<text x="508" y="182">แท็บ รายการงานประจำ</text>
+<text x="508" y="214" font-weight="600" fill="var(--red)">แท็บ บันทึกงาน</text>
+<text x="508" y="232" fill="var(--mute)">1 แถว = 1 งาน</text>
+<text x="508" y="264">แท็บ งานมอบหมาย</text>
+<text x="508" y="296">แท็บ ตั๋ว CS · ลีด</text>
+<text x="508" y="328">แท็บ ยอดขายรายวัน</text>
+<text x="508" y="360">แท็บ KPI รายเดือน</text>
+</g>
+<text x="590" y="412" text-anchor="middle" fill="var(--mute)">ไฟล์แนบเก็บใน Drive</text>
+<g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a1)">
+<path d="M435 110 L488 110"/><path d="M435 232 L488 232"/><path d="M435 346 L488 346"/>
+</g>
+<text x="461" y="102" text-anchor="middle" font-size="12" fill="var(--mute)">เขียน</text>
+<!-- automation -->
+<g stroke="var(--line)" fill="var(--soft)">
+<rect x="755" y="60" width="170" height="70" rx="6"/><rect x="755" y="150" width="170" height="70" rx="6"/><rect x="755" y="240" width="170" height="70" rx="6"/><rect x="755" y="330" width="170" height="70" rx="6"/>
+</g>
+<g text-anchor="middle">
+<text x="840" y="90" font-weight="600">เตือนงานค้าง</text><text x="840" y="110" fill="var(--mute)">เข้าไลน์คนรับผิดชอบ</text>
+<text x="840" y="180" font-weight="600">สรุปรายวัน 18:00</text><text x="840" y="200" fill="var(--mute)">แทนรายงานที่เขียนเอง</text>
+<text x="840" y="270" font-weight="600">สร้างงานประจำ</text><text x="840" y="290" fill="var(--mute)">เช่น เคลมทุกวันที่ 25</text>
+<text x="840" y="360" font-weight="600">คำนวณ KPI</text><text x="840" y="380" fill="var(--mute)">ทันเวลา · ปิดได้ · ค้าง</text>
+</g>
+<g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a1)">
+<path d="M690 95 L753 95"/><path d="M690 185 L753 185"/><path d="M690 275 L753 275"/><path d="M690 365 L753 365"/>
+</g>
+<text x="722" y="87" text-anchor="middle" font-size="12" fill="var(--mute)">อ่าน</text>
+<!-- dashboard -->
+<rect x="985" y="50" width="180" height="384" rx="8" fill="var(--blueSoft)" stroke="var(--blue)"/>
+<text x="1075" y="78" text-anchor="middle" font-weight="600" fill="var(--blue)">Looker Studio (ฟรี)</text>
+<g text-anchor="middle">
+<rect x="1003" y="96" width="144" height="88" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+<text x="1075" y="122" font-weight="600">ภาพรวมบริษัท</text><text x="1075" y="142" fill="var(--mute)">ผู้บริหาร</text>
+<rect x="1036" y="160" width="12" height="18" fill="var(--blue)"/><rect x="1054" y="166" width="12" height="12" fill="var(--blue)"/><rect x="1072" y="154" width="12" height="24" fill="var(--red)"/><rect x="1090" y="162" width="12" height="16" fill="var(--blue)"/>
+<rect x="1003" y="196" width="144" height="70" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+<text x="1075" y="224" font-weight="600">รายแผนก</text><text x="1075" y="244" fill="var(--mute)">หัวหน้าแผนก</text>
+<rect x="1003" y="278" width="144" height="70" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+<text x="1075" y="306" font-weight="600">รายคน</text><text x="1075" y="326" fill="var(--mute)">พนักงานดูของตัวเอง</text>
+<text x="1075" y="380">LINE สรุปทุกเช้า</text><text x="1075" y="400" fill="var(--mute)">ถึงผู้บริหาร/ผู้ช่วย</text>
+</g>
+<g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a1)">
+<path d="M925 140 C955 140 955 140 983 140"/><path d="M925 300 C955 300 955 300 983 300"/>
+</g>
+<!-- feedback loop -->
+<path d="M1075 436 L1075 500 L105 500 L105 438" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a1r)"/>
+<rect x="430" y="486" width="320" height="28" fill="var(--bg)"/>
+<text x="590" y="506" text-anchor="middle" fill="var(--red)" font-weight="600">สั่งงาน · ติดตาม · แก้ปัญหาที่ต้นเหตุ</text>
+<text x="590" y="545" text-anchor="middle" fill="var(--mute)">พนักงานบันทึกน้อยที่สุด ระบบทำส่วนที่เหลือ</text>
+</g>
+</svg>
+<figcaption>ภาพรวมระบบกลาง: ข้อมูลไหลจากซ้ายไปขวา ช่องสีแดงคือบอท LINE ที่ทำเสร็จแล้วในเฟส 1–2 ส่วนอื่นใช้เครื่องมือฟรีของ Google ทั้งหมด</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="compare" style="background:var(--soft)">
+<div class="wrap">
+<h2>เริ่มจากระบบกลาง หรือจากแผนกย่อย? เริ่มจาก "มาตรฐานกลาง" แล้วเติมทีละแผนก</h2>
+<p>มี 3 ทางที่บริษัทส่วนใหญ่เลือก ภาพด้านล่างคือความต่างของแต่ละทาง</p>
+<div class="scroll">
+<figure class="fig">
+<svg viewBox="0 0 1180 300" role="img" aria-label="เปรียบเทียบ 3 แนวทาง: ERP ทั้งระบบทีเดียว, แต่ละแผนกทำแยกกันไม่เชื่อมกัน, และแบบแนะนำคือมีแกนกลางร่วมแล้วนำแผนกเข้าทีละแผนก">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="13" fill="currentColor">
+<!-- A -->
+<text x="190" y="24" text-anchor="middle" font-weight="600" font-size="15">ก. ซื้อ/ทำ ERP ทั้งระบบทีเดียว</text>
+<rect x="70" y="60" width="240" height="120" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<text x="190" y="90" text-anchor="middle" font-weight="600">ERP</text>
+<g fill="var(--soft)" stroke="var(--line)"><rect x="90" y="104" width="60" height="28" rx="4"/><rect x="160" y="104" width="60" height="28" rx="4"/><rect x="230" y="104" width="60" height="28" rx="4"/><rect x="90" y="140" width="60" height="28" rx="4"/><rect x="160" y="140" width="60" height="28" rx="4"/><rect x="230" y="140" width="60" height="28" rx="4"/></g>
+<g text-anchor="middle"><text x="120" y="123">CS</text><text x="190" y="123">ขาย</text><text x="260" y="123">บัญชี</text><text x="120" y="159">คลัง</text><text x="190" y="159">จัดซื้อ</text><text x="260" y="159">HR</text></g>
+<text x="190" y="212" text-anchor="middle" fill="var(--red)">ทุกแผนกต้องเปลี่ยนพร้อมกัน</text>
+<text x="190" y="234" text-anchor="middle" fill="var(--mute)">6–12 เดือน · ค่าวางระบบสูง</text>
+<text x="190" y="256" text-anchor="middle" fill="var(--mute)">ยังไม่รู้ว่าต้องการอะไรจริง</text>
+<!-- B -->
+<text x="590" y="24" text-anchor="middle" font-weight="600" font-size="15">ข. ให้แต่ละแผนกทำไฟล์ของตัวเอง</text>
+<g fill="var(--bg)" stroke="currentColor"><rect x="470" y="58" width="90" height="50" rx="6"/><rect x="620" y="58" width="90" height="50" rx="6"/><rect x="470" y="132" width="90" height="50" rx="6"/><rect x="620" y="132" width="90" height="50" rx="6"/></g>
+<g text-anchor="middle"><text x="515" y="80">CS</text><text x="515" y="98" fill="var(--mute)">Excel</text><text x="665" y="80">ขาย</text><text x="665" y="98" fill="var(--mute)">Lark</text><text x="515" y="154">บัญชี</text><text x="515" y="172" fill="var(--mute)">กระดาษ</text><text x="665" y="154">คลัง</text><text x="665" y="172" fill="var(--mute)">Sheet</text></g>
+<g stroke="var(--red)" stroke-width="2"><path d="M575 75 L605 95 M605 75 L575 95"/><path d="M505 115 L525 125 M525 115 L505 125"/><path d="M655 115 L675 125 M675 115 L655 125"/></g>
+<text x="590" y="212" text-anchor="middle" fill="var(--red)">ข้อมูลไม่เชื่อมกัน</text>
+<text x="590" y="234" text-anchor="middle" fill="var(--mute)">ผู้บริหารต้องไล่ถามทีละคน</text>
+<text x="590" y="256" text-anchor="middle" fill="var(--mute)">รวมทีหลังต้องทำใหม่หมด</text>
+<!-- C -->
+<text x="990" y="24" text-anchor="middle" font-weight="600" font-size="15" fill="var(--red)">ค. แนะนำ: แกนกลางก่อน แล้วเติมทีละแผนก</text>
+<rect x="860" y="108" width="260" height="34" rx="6" fill="var(--blue)"/>
+<text x="990" y="130" text-anchor="middle" fill="#fff" font-weight="600">มาตรฐานกลาง + Sheet กลาง</text>
+<rect x="866" y="52" width="70" height="34" rx="5" fill="var(--redSoft)" stroke="var(--red)"/><text x="901" y="74" text-anchor="middle" fill="var(--red)">CS ✓</text>
+<rect x="956" y="52" width="70" height="34" rx="5" fill="var(--redSoft)" stroke="var(--red)"/><text x="991" y="74" text-anchor="middle" fill="var(--red)">ขาย ✓</text>
+<rect x="1046" y="52" width="70" height="34" rx="5" fill="var(--bg)" stroke="currentColor" stroke-dasharray="4 4"/><text x="1081" y="74" text-anchor="middle">เดือน 3</text>
+<rect x="866" y="164" width="70" height="34" rx="5" fill="var(--bg)" stroke="currentColor" stroke-dasharray="4 4"/><text x="901" y="186" text-anchor="middle">เดือน 4</text>
+<rect x="956" y="164" width="70" height="34" rx="5" fill="var(--bg)" stroke="currentColor" stroke-dasharray="4 4"/><text x="991" y="186" text-anchor="middle">เดือน 5</text>
+<rect x="1046" y="164" width="70" height="34" rx="5" fill="var(--bg)" stroke="currentColor" stroke-dasharray="4 4"/><text x="1081" y="186" text-anchor="middle">เดือน 6</text>
+<g stroke="currentColor" stroke-width="1.3" marker-end="url(#a2)"><path d="M901 87 L901 106"/><path d="M991 87 L991 106"/><path d="M1081 87 L1081 106" stroke-dasharray="3 3"/><path d="M901 162 L901 144" stroke-dasharray="3 3"/><path d="M991 162 L991 144" stroke-dasharray="3 3"/><path d="M1081 162 L1081 144" stroke-dasharray="3 3"/></g>
+<text x="990" y="234" text-anchor="middle" fill="var(--blue)">เริ่มใช้ได้ใน 2 สัปดาห์ ทุกแผนกพูดภาษาเดียวกัน</text>
+<text x="990" y="256" text-anchor="middle" fill="var(--mute)">เรียนรู้จากแผนกแรก แล้วค่อยขยาย</text>
+</g>
+</svg>
+<figcaption>แบบ ค. ใช้ "แกนกลาง" เพียงไม่กี่อย่าง ได้แก่ รหัสพนักงาน รหัสแผนก/สาขา และรูปแบบการบันทึกงานแบบเดียวกัน แล้วนำแผนกเข้ามาเชื่อมทีละแผนก แผนกที่ยังไม่เข้าก็ทำงานแบบเดิมไปก่อน</figcaption>
+</figure>
+</div>
+<div class="cols" style="margin-top:24px">
+<div class="opt"><span class="tag">ไม่แนะนำตอนนี้</span><h3>ก. ERP ทั้งระบบ</h3><p>ดีเมื่อรู้แล้วว่าทุกแผนกทำงานอย่างไร แต่ตอนนี้งานส่วนใหญ่ยังไม่มีขั้นตอนเป็นลายลักษณ์อักษร ถ้าซื้อระบบก่อน มักต้องจ่ายค่าปรับแต่งซ้ำหลายรอบ และพนักงานต่อต้าน</p></div>
+<div class="opt"><span class="tag">ไม่แนะนำ</span><h3>ข. แต่ละแผนกทำเอง</h3><p>เริ่มง่าย แต่ทุกแผนกเรียกชื่อพนักงาน สาขา และสถานะงานต่างกัน สุดท้ายรวมข้อมูลไม่ได้ ผู้บริหารก็ยังต้องไล่ถามเหมือนเดิม</p></div>
+<div class="opt win"><span class="tag">แนะนำ</span><h3>ค. แกนกลาง + ทีละแผนก</h3><p>ลงแรงตอนแรกเพียงสร้างมาตรฐานกลาง ได้ผลจริงตั้งแต่แผนกแรก ข้อมูลที่สะสมไว้จะบอกเองว่าวันหนึ่งควรใช้ ERP หรือไม่ และควรใช้กับส่วนไหน</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="tools">
+<div class="wrap">
+<h2>เลือกเครื่องมือชุดเดียว: Google + บอท LINE ไม่มีค่าใช้จ่ายเพิ่ม</h2>
+<p>ปัญหาที่พบบ่อยคือข้อมูลอยู่หลายที่ ทั้ง Sheet, Drive และ Lark จึงควรเลือก <b>ที่เก็บข้อมูลหลักเพียงที่เดียว</b> ส่วนช่องทางที่พนักงานใช้ส่งข้อมูลเข้ามามีได้หลายทาง</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>งาน</th><th>เครื่องมือที่แนะนำ</th><th>ค่าใช้จ่าย</th><th>หมายเหตุ</th></tr></thead>
+<tbody>
+<tr><td>ฐานข้อมูลกลาง</td><td class="y">Google Sheets</td><td>ฟรี</td><td>ทุกคนใช้เป็น แชร์สิทธิ์รายแท็บได้ รองรับข้อมูลหลายปี</td></tr>
+<tr><td>ให้พนักงานบันทึกงาน</td><td class="y">บอท LINE + Google Forms</td><td>ฟรี</td><td>พนักงานอยู่ในไลน์ทั้งวันอยู่แล้ว ส่วน Form ใช้กับงานที่ไม่ได้ทำในไลน์</td></tr>
+<tr><td>เก็บไฟล์/เอกสาร</td><td class="y">Google Drive</td><td>ฟรี</td><td>โครงโฟลเดอร์เดียวกันทุกแผนก บันทึกลิงก์ไฟล์ไว้ใน Sheet</td></tr>
+<tr><td>Dashboard ผู้บริหาร</td><td class="y">Looker Studio</td><td>ฟรี</td><td>ดึงข้อมูลจาก Sheet อัปเดตเอง ดูได้บนมือถือ</td></tr>
+<tr><td>งานอัตโนมัติ</td><td class="y">Apps Script + บอทเดิม</td><td>ฟรี</td><td>เตือนงานค้าง สร้างงานประจำ ดึงไฟล์ export</td></tr>
+<tr><td>Lark</td><td>ใช้ต่อเฉพาะแชท/ประชุม</td><td>ฟรีแบบจำกัด</td><td>ถ้าทุกแผนกใช้ Lark Base อยู่แล้ว ใช้ Lark เป็นที่เก็บหลักแทน Google ก็ได้ แต่เลือกเพียงอย่างเดียว และตรวจเงื่อนไขแพ็กเกจฟรีปัจจุบันก่อน</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mute" style="margin-top:10px">ถ้าบริษัทใช้ Gmail ส่วนตัว ไม่ใช่ Google Workspace ก็ยังใช้ได้ แต่ควรให้ไฟล์กลางเป็นของบัญชีบริษัท 1 บัญชี ไม่ใช่ของพนักงานคนใดคนหนึ่ง เพื่อไม่ให้ไฟล์หายเมื่อพนักงานลาออก</p>
+</div>
+</section>
+
+<section class="band" id="record" style="background:var(--soft)">
+<div class="wrap">
+<h2>พนักงานบันทึกงานอย่างไรให้ง่ายที่สุด: ให้ระบบจดเองก่อน และใช้คำสั่งสั้นๆ ในไลน์</h2>
+<p>หลักการคือ <b>ห้ามให้พนักงานพิมพ์รายงานตอนเย็น</b> เพราะลืมง่าย ข้อมูลไม่ครบ และเสียเวลา ให้บันทึกตอนงานเสร็จ ด้วยวิธีที่เร็วที่สุดตามลำดับนี้</p>
+<div class="ways">
+<div class="way best"><div class="t">0 วินาที</div><h3>ระบบจดเอง</h3><p>งานที่เกิดในไลน์หรือในระบบ เช่น ตั๋ว CS, ลีด และยอดขาย POS บอทหรือสคริปต์จดให้เอง พนักงานไม่ต้องทำอะไร</p><p class="mute">ใช้กับ: CS, ขาย, ยอดขายสาขา</p></div>
+<div class="way"><div class="t">10 วินาที</div><h3>คำสั่งในไลน์</h3><p>พิมพ์ในกลุ่มแผนกของตัวเอง บอทจดลง Sheet ให้ ระบุชื่อ วันที่ และแผนกเอง</p>
+<div class="chat"><div class="msg">#เสร็จ ส่งเอกสาร Delivery สาขาบางนา</div><div class="msg bot">บันทึกแล้ว ✓ งานที่ 3 ของวันนี้ (หมวด: ลูกค้าใหม่แฟรนไชส์)</div><div class="msg">#ค้าง ขอข้อมูลทำ AW รอลูกค้าส่ง</div><div class="msg bot">บันทึกเป็นงานค้าง ⏳ จะเตือนพรุ่งนี้ 10:00</div></div>
+<p class="mute" style="margin-top:8px">ตัวอย่างข้อความ</p></div>
+<div class="way"><div class="t">30 วินาที</div><h3>Google Form</h3><p>สำหรับงานที่ไม่ได้ทำในไลน์ เช่น งานบัญชีหรือคลัง ใช้ช่อง <b>เลือก</b> แทนการพิมพ์ ระบบใส่ชื่อจากอีเมลให้เอง และปักหมุดลิงก์ไว้หน้าจอมือถือ</p><p class="mute">ช่องในฟอร์ม: งานอะไร (เลือกจากรายการงานประจำ) · สาขา/ลูกค้า (เลือก) · สถานะ (เสร็จ/ค้าง) · หมายเหตุ (ไม่บังคับ)</p></div>
+</div>
+<h3 style="margin-top:28px">บันทึกงาน 1 แถว ทุกแผนกใช้ช่องเหมือนกัน</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>วันเวลา</th><th>พนักงาน</th><th>แผนก</th><th>งาน (จากรายการ)</th><th>สาขา/ลูกค้า</th><th>สถานะ</th><th>ใช้เวลา</th><th>ลิงก์/หมายเหตุ</th></tr></thead>
+<tbody>
+<tr><td>14 ธ.ค. 10:12</td><td>ฝ้าย</td><td>CS</td><td>ส่งเอกสาร Delivery</td><td>บางนา</td><td>เสร็จ</td><td>–</td><td>ลิงก์ Drive</td></tr>
+<tr><td>14 ธ.ค. 11:40</td><td>บอล</td><td>ขาย</td><td>โทรลีดใหม่</td><td>ลีด #12</td><td>นัดคุย</td><td>–</td><td>สนใจทำเลรังสิต</td></tr>
+<tr><td>14 ธ.ค. 15:05</td><td>มิ้นท์</td><td>บัญชี</td><td>โอนเงินเคลม support</td><td>เชียงใหม่</td><td>เสร็จ</td><td>20 นาที</td><td>สลิป</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mute">ข้อมูลตัวอย่าง · ช่อง "ใช้เวลา" ไม่บังคับ ใช้เฉพาะงานที่อยากรู้ต้นทุนเวลา</p>
+</div>
+</section>
+
+<section class="band" id="hub">
+<div class="wrap">
+<h2>ฐานข้อมูลกลาง: Sheet ไฟล์เดียว 8 แท็บ เชื่อมกันด้วยรหัส</h2>
+<p>ข้อมูลทุกแผนกเชื่อมกันได้ด้วยหลักเดียว คือ <b>ใช้รหัสเดียวกันทั้งบริษัท</b> ได้แก่ รหัสพนักงาน รหัสแผนก รหัสสาขา และรหัสงาน ทำให้ Looker Studio นำข้อมูลมารวมและแยกดูรายแผนกหรือรายคนได้</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>แท็บ</th><th>เก็บอะไร</th><th>ใครเขียน</th><th>ทำครั้งเดียว/ต่อเนื่อง</th></tr></thead>
+<tbody>
+<tr><td>พนักงาน</td><td>รหัส ชื่อ แผนก หัวหน้า LINE ID</td><td>HR/ผู้ช่วยผู้บริหาร</td><td>ครั้งเดียว + อัปเดตเมื่อมีคนเข้าออก</td></tr>
+<tr><td>แผนก / สาขา</td><td>รหัสแผนก หัวหน้า · รหัสสาขา เจ้าของ วันเปิด</td><td>ผู้ช่วยผู้บริหาร</td><td>ครั้งเดียว</td></tr>
+<tr><td>รายการงานประจำ</td><td>งานย่อยของแต่ละแผนก ความถี่ เวลามาตรฐาน วิธีบันทึก</td><td>หัวหน้าแผนก</td><td>ครั้งเดียว แล้วปรับเรื่อยๆ</td></tr>
+<tr><td><b>บันทึกงาน</b></td><td>1 แถว = 1 งานที่ทำ (ตามตารางด้านบน)</td><td>บอท / Form อัตโนมัติ</td><td>ต่อเนื่อง</td></tr>
+<tr><td>งานมอบหมาย</td><td>งานที่สั่ง ผู้รับ กำหนดเสร็จ สถานะ</td><td>หัวหน้า/ผู้บริหาร ผ่านไลน์หรือ Form</td><td>ต่อเนื่อง</td></tr>
+<tr><td>ตั๋ว CS · ลีด</td><td>ข้อมูลจากบอทเฟส 1–2 (ส่งออกอัตโนมัติ)</td><td>บอท</td><td>ต่อเนื่อง</td></tr>
+<tr><td>ยอดขายรายวัน</td><td>ยอดแต่ละสาขาจาก POS / Delivery</td><td>Apps Script ดึงไฟล์ export</td><td>ทุกคืน</td></tr>
+<tr><td>KPI รายเดือน</td><td>สูตรคำนวณจากแท็บอื่น ไม่มีใครพิมพ์เอง</td><td>สูตร</td><td>อัตโนมัติ</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 style="margin-top:28px">ตัวอย่าง: เปลี่ยนรายการงาน CS ที่มีอยู่แล้วเป็น "รายการงานประจำ"</h3>
+<p>หัวหน้าแต่ละแผนกทำตารางนี้เป็นการบ้านแรก ใช้เวลาประมาณ 1 ชั่วโมง คอลัมน์ "อัตโนมัติได้ไหม" จะบอกว่าควรลงทุนทำระบบอัตโนมัติกับงานไหนก่อน</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>งานย่อย</th><th>ความถี่</th><th>บันทึกอย่างไร</th><th>อัตโนมัติได้ไหม</th></tr></thead>
+<tbody>
+<tr><td>ตอบแชทเพจ/อีเมล/ไลน์ ภายใน 30 นาที</td><td>ทั้งวัน</td><td>บอทจดเอง</td><td class="y">ทำแล้ว (เฟส 1)</td></tr>
+<tr><td>ดึงลีดแฟรนไชส์/Catering ส่งทีมขาย</td><td>ทุกเช้า</td><td>บอทจดเอง</td><td class="y">ทำแล้ว (เฟส 2)</td></tr>
+<tr><td>สรุปงานประจำวันลงแบบฟอร์ม</td><td>ทุกวัน</td><td>ไม่ต้องทำแล้ว</td><td class="y">ทำแล้ว (สรุป 18:00)</td></tr>
+<tr><td>ลูกค้าใหม่: สร้างกลุ่ม ส่งเอกสาร สมัคร Delivery 4 เจ้า QR AW นัดเทรน สร้างร้านใน POS</td><td>ต่อสาขาใหม่</td><td>Checklist อัตโนมัติตามวันเปิดร้าน</td><td class="y">ได้ (ขั้นต่อไป)</td></tr>
+<tr><td>ส่งโปร Delivery รายเดือนให้ทุกสาขา</td><td>เดือนละครั้ง</td><td>#เสร็จ ในไลน์</td><td class="y">ได้ (บอทส่งทุกกลุ่ม)</td></tr>
+<tr><td>เคลมเงิน support ทุกวันที่ 25 + ส่งสลิป</td><td>เดือนละครั้ง</td><td>งานประจำสร้างเอง + #เสร็จ</td><td class="y">บางส่วน</td></tr>
+<tr><td>ขึ้นโปรใน Foodstory / โคลนเมนูสาขาใหม่</td><td>เดือนละครั้ง</td><td>#เสร็จ ในไลน์</td><td>ยังต้องใช้คน</td></tr>
+<tr><td>เตรียมแฟ้ม Operation เล่มสูตร ข้อสอบ</td><td>ต่อสาขาใหม่</td><td>#เสร็จ + ลิงก์ Drive</td><td>ยังต้องใช้คน</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="daily" style="background:var(--soft)">
+<div class="wrap">
+<h2>ผังงานรายวัน: พนักงานบันทึกครั้งเดียว ทุกคนเห็นข้อมูลเดียวกัน</h2>
+<div class="scroll">
+<figure class="fig">
+<svg viewBox="0 0 1180 470" role="img" aria-label="ผังงานรายวันแบบแบ่งเลน: พนักงานรับงานและบันทึกด้วยคำสั่งไลน์ บอทเขียนลง Sheet กลาง ถ้างานเกินกำหนดบอทเตือนพนักงานและหัวหน้า ตอน 18:00 สรุปส่งหัวหน้า และผู้บริหารดู Dashboard รายสัปดาห์เพื่อตัดสินใจ">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="a3r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>
+<g font-size="13" fill="currentColor">
+<g fill="var(--bg)" stroke="var(--line)"><rect x="0" y="10" width="1180" height="86"/><rect x="0" y="96" width="1180" height="86"/><rect x="0" y="182" width="1180" height="86"/><rect x="0" y="268" width="1180" height="86"/><rect x="0" y="354" width="1180" height="86"/></g>
+<g font-weight="600"><text x="14" y="58">พนักงาน</text><text x="14" y="144">บอท / Form</text><text x="14" y="230">Sheet กลาง</text><text x="14" y="316">หัวหน้าแผนก</text><text x="14" y="402">ผู้บริหาร/ผู้ช่วย</text></g>
+<!-- steps -->
+<g stroke="currentColor" fill="var(--soft)">
+<rect x="140" y="28" width="140" height="50" rx="6"/><rect x="320" y="28" width="150" height="50" rx="6"/>
+<rect x="320" y="114" width="150" height="50" rx="6"/>
+<rect x="510" y="200" width="160" height="50" rx="6"/>
+<rect x="720" y="114" width="160" height="50" rx="6"/>
+<rect x="720" y="286" width="160" height="50" rx="6"/>
+<rect x="930" y="114" width="150" height="50" rx="6"/>
+<rect x="930" y="286" width="150" height="50" rx="6"/>
+<rect x="930" y="372" width="150" height="50" rx="6"/>
+<rect x="140" y="372" width="140" height="50" rx="6"/>
+</g>
+<g text-anchor="middle">
+<text x="210" y="50">รับงาน</text><text x="210" y="68" fill="var(--mute)">จากไลน์/หัวหน้า</text>
+<text x="395" y="50">ทำเสร็จ/ค้าง</text><text x="395" y="68" fill="var(--mute)">พิมพ์ #เสร็จ #ค้าง</text>
+<text x="395" y="136">ตอบรับ ✓</text><text x="395" y="154" fill="var(--mute)">เติมชื่อ วันเวลา แผนก</text>
+<text x="590" y="222">เพิ่ม 1 แถว</text><text x="590" y="240" fill="var(--mute)">แท็บ บันทึกงาน</text>
+<text x="800" y="136">เกินกำหนด?</text><text x="800" y="154" fill="var(--mute)">ตรวจทุกชั่วโมง</text>
+<text x="800" y="308">เห็นงานค้าง</text><text x="800" y="326" fill="var(--mute)">ช่วย/สลับคน</text>
+<text x="1005" y="136">สรุป 18:00</text><text x="1005" y="154" fill="var(--mute)">ส่งเข้าไลน์</text>
+<text x="1005" y="308">ทบทวนทีม</text><text x="1005" y="326" fill="var(--mute)">ประชุม 10 นาที</text>
+<text x="1005" y="394">Dashboard</text><text x="1005" y="412" fill="var(--mute)">ดูรายสัปดาห์</text>
+<text x="210" y="394">ตัดสินใจ</text><text x="210" y="412" fill="var(--mute)">คน/ขั้นตอน/งบ</text>
+</g>
+<g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a3)">
+<path d="M280 53 L318 53"/>
+<path d="M395 78 L395 112"/>
+<path d="M470 139 C500 139 500 225 508 225"/>
+<path d="M670 225 C700 225 700 139 718 139"/>
+<path d="M880 139 L928 139"/>
+<path d="M1005 164 L1005 284"/>
+<path d="M1005 336 L1005 370"/>
+<path d="M930 397 L282 397"/>
+<path d="M210 372 L210 80" stroke-dasharray="5 4"/>
+</g>
+<g stroke="var(--red)" stroke-width="1.6" fill="none" marker-end="url(#a3r)">
+<path d="M800 114 C800 80 600 60 472 56"/>
+<path d="M800 164 L800 284"/>
+</g>
+<g text-anchor="middle" font-size="12">
+<text x="640" y="62" fill="var(--red)">ใช่: เตือนคนทำ</text>
+<text x="830" y="230" fill="var(--red)">+ หัวหน้า</text>
+<text x="600" y="390" fill="var(--mute)">เห็นปัญหาซ้ำ เช่น สาขาไหน/งานไหนช้าบ่อย</text>
+<text x="244" y="230" fill="var(--mute)">สั่งงานใหม่</text>
+</g>
+</g>
+</svg>
+<figcaption>พนักงานทำเพียง 2 อย่าง คือรับงานและพิมพ์สั้นๆ เมื่อเสร็จหรือติด ส่วนการจด การเตือน การสรุป และการทำ Dashboard ระบบทำให้ทั้งหมด หัวหน้าและผู้บริหารไม่ต้องไล่ถาม</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="roadmap">
+<div class="wrap">
+<h2>แผน 6 เดือน: เดือนละ 1 แผนก เริ่มจากแผนกที่ข้อมูลพร้อมที่สุด</h2>
+<div class="road" style="margin-top:18px">
+<div class="months"><div></div><div><span>เดือน 1</span><span>เดือน 2</span><span>เดือน 3</span><span>เดือน 4</span><span>เดือน 5</span><span>เดือน 6</span></div></div>
+<div class="row"><div>มาตรฐานกลาง</div><div class="track"><div class="bar r" style="left:0;width:12%">2 สัปดาห์</div></div></div>
+<div class="row"><div>CS (บอทเฟส 1)</div><div class="track"><div class="bar r" style="left:6%;width:28%">ขึ้นระบบ + ใช้จริง</div></div></div>
+<div class="row"><div>ขาย (บอทเฟส 2)</div><div class="track"><div class="bar r" style="left:10%;width:24%">ลีดอัตโนมัติ</div></div></div>
+<div class="row"><div>Dashboard ผู้บริหาร</div><div class="track"><div class="bar" style="left:16.7%;width:16.7%">Looker Studio</div></div></div>
+<div class="row"><div>Operation / เทรนนิ่ง</div><div class="track"><div class="bar" style="left:33.3%;width:16.7%">Checklist สาขาใหม่</div></div></div>
+<div class="row"><div>การตลาด</div><div class="track"><div class="bar" style="left:50%;width:16.7%">แคมเปญ · ลีด</div></div></div>
+<div class="row"><div>บัญชี / จัดซื้อ / คลัง</div><div class="track"><div class="bar" style="left:66.7%;width:33.3%">ยอดขาย · เคลม · สต๊อก</div></div></div>
+</div>
+<p class="mute" style="margin-top:12px">ลำดับแผนกปรับได้ ให้เลือกแผนกที่ (1) งานซ้ำเยอะ (2) มีข้อมูลดิจิทัลอยู่แล้ว (3) หัวหน้าแผนกเต็มใจ ก่อนแผนกอื่น</p>
+<div class="cols" style="margin-top:24px">
+<div><h3>ทุกแผนกเข้าระบบ 4 ขั้นเหมือนกัน</h3><ol class="do"><li>เขียนรายการงานประจำ</li><li>เลือกวิธีบันทึกของแต่ละงาน (อัตโนมัติ / ไลน์ / Form)</li><li>ทดลอง 2 สัปดาห์กับ 1–2 คน แล้วปรับ</li><li>ใช้ทั้งแผนก และเพิ่มหน้าแผนกใน Dashboard</li></ol></div>
+<div><h3>วัดผลด้วยตัวเลขเหล่านี้</h3><ol class="do"><li>% งานเสร็จทันกำหนด แยกแผนก/คน</li><li>งานค้างเกิน 3 วัน</li><li>ปัญหาที่เกิดซ้ำ (งานไหน สาขาไหน)</li><li>ชั่วโมงที่ลดได้จากงานอัตโนมัติ</li></ol></div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="week">
+<div class="wrap">
+<h2>สัปดาห์นี้เริ่มได้เลย 5 ข้อ</h2>
+<ol class="check">
+<li><span class="who" style="color:#fff;border-color:#fff">ผู้บริหาร</span> ประกาศเป้าหมาย: "อยากเห็นงานทุกแผนกจากที่เดียว ไม่ได้จับผิด แต่เพื่อช่วยแก้ปัญหาให้เร็ว" ประโยคนี้สำคัญมากต่อการยอมรับของพนักงาน</li>
+<li><span class="who" style="color:#fff;border-color:#fff">ผู้ช่วยผู้บริหาร</span> สร้าง Sheet กลางด้วยบัญชีบริษัท ใส่แท็บพนักงาน แผนก และสาขาให้ครบ พร้อมรหัส</li>
+<li><span class="who" style="color:#fff;border-color:#fff">หัวหน้าทุกแผนก</span> ส่งรายการงานประจำของแผนก ตามรูปแบบตาราง CS ด้านบน ภายใน 1 สัปดาห์</li>
+<li><span class="who" style="color:#fff;border-color:#fff">ทีม CS</span> ขึ้นบอทเฟส 1–2 บน Cloud Run (มีสคริปต์พร้อมแล้ว) ให้เป็นแผนกนำร่อง</li>
+<li><span class="who" style="color:#fff;border-color:#fff">ผู้บริหาร + ผู้ช่วย</span> เลือกแผนกถัดไป 1 แผนก และนัดทบทวนผลทุกวันศุกร์ 15 นาที</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="erp">
+<div class="wrap">
+<h2>เมื่อไรควรใช้ ERP จริง: เมื่อข้อมูลบอกว่าถึงเวลา ไม่ใช่วันแรก</h2>
+<div class="cols">
+<div><h3>สัญญาณว่าควรเริ่มมองหา ERP</h3><ol class="do"><li>Sheet กลางช้า หรือข้อมูลเกินหลักแสนแถวต่อแท็บ</li><li>ต้องเชื่อมบัญชี สต๊อก และจัดซื้อแบบตัดยอดอัตโนมัติ</li><li>มีหลายสิบสาขาที่ต้องสั่งของและตัดสต๊อกผ่านระบบ</li><li>ขั้นตอนของทุกแผนกนิ่งแล้ว (เขียนไว้ในรายการงานประจำ)</li></ol></div>
+<div><h3>ตอนนั้นจะได้เปรียบ เพราะ</h3><p>รู้แล้วว่าแต่ละแผนกทำงานอะไร ใช้เวลาเท่าไร และต้องการรายงานอะไร จึงเลือกระบบและคุยกับผู้วางระบบได้ตรงจุด ข้อมูลใน Sheet ย้ายเข้า ERP ได้เลยเพราะใช้รหัสมาตรฐานเดียวกัน</p><p>ERP แบบ open source เช่น Odoo Community หรือ ERPNext ไม่มีค่าไลเซนส์ แต่ยังมีค่าวางระบบ ค่าเซิร์ฟเวอร์ และคนดูแล ควรประเมินเมื่อถึงเวลานั้น</p></div>
+</div>
+<details><summary>ข้อควรระวังที่ทำให้ระบบล้มเหลวบ่อย</summary>
+<ol class="do" style="margin-top:10px">
+<li><b>ช่องให้กรอกเยอะเกินไป</b> ถ้าบันทึกแล้วเกิน 30 วินาที พนักงานจะเลิกบันทึก เริ่มจาก 4–5 ช่อง</li>
+<li><b>ใช้ตัวเลขลงโทษ</b> ถ้าใช้ Dashboard จับผิดรายคนตั้งแต่แรก พนักงานจะบันทึกไม่ตรงความจริง ใช้หาปัญหาของ "ขั้นตอน" ก่อน</li>
+<li><b>ไม่มีเจ้าของระบบ</b> ต้องมี 1 คน (เช่น ผู้ช่วยผู้บริหาร) ดูแลรหัส แท็บ และสิทธิ์ ห้ามทุกคนแก้โครงสร้าง</li>
+<li><b>ไฟล์อยู่ในบัญชีส่วนตัว</b> ไฟล์กลางต้องเป็นของบัญชีบริษัท และกำหนดสิทธิ์ดู/แก้ไขรายแผนก</li>
+<li><b>ข้อมูลส่วนบุคคล</b> เช่น เบอร์ลูกค้าและข้อมูลพนักงาน ต้องจำกัดสิทธิ์ตาม PDPA ไม่ควรเปิดให้ทุกคนเห็นทุกแท็บ</li>
+</ol>
+</details>
+</div>
+</section>
+
+</body>
+</html>
